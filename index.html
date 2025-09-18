@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/estilos.css">
+    <title>Calculando el total</title>
+</head>
+<body>
+    <div class="card">
+    <div class="img-card"></div>
+
+    <div class="precio-total">
+        <h1>Calculando el Total</h1>
+        <img  class="notebook" src="./assets/img/2_500.jpg" alt="Notebook Gamer">
+      <p>Precio: <span class="precio-inicial"></span></p>
+    </div>
+
+    <div class="cantidad-control">
+      <button onclick="disminuir()">-</button>
+      <span id="cantidad">1</span>
+      <button onclick="aumentar()">+</button>
+    </div>
+
+    <div class="precio-total">
+      <p>Total: <span class="total-pagar"></span></p>
+    </div>
+  </div>
+
+  <script>
+    let precio = 400000;
+
+    let precioSpan = document.querySelector(".precio-inicial");
+    let cantidadSpan = document.querySelector("#cantidad");
+    let totalSpan = document.querySelector(".total-pagar");
+
+    precioSpan.innerHTML = "$" + precio;
+
+    let cantidad = 1;
+
+    function actualizarVista() {
+      cantidadSpan.innerHTML = cantidad;
+      totalSpan.innerHTML = "$" + (cantidad * precio);
+    }
+
+    function aumentar() {
+      cantidad++;
+      actualizarVista();
+    }
+
+    function disminuir() {
+      if (cantidad > 1) {
+        cantidad--;
+        actualizarVista();
+      }
+    }
+
+    actualizarVista();
+  </script>
+    
+</body>
+</html>
